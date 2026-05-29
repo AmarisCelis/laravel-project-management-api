@@ -1,0 +1,121 @@
+### 1. Obtener todos los equipos
+GET http://localhost:8000/api/equipos
+Accept: application/json
+
+###
+
+### 2. Crear un nuevo equipo
+POST http://localhost:8000/api/equipos
+Content-Type: application/json
+Accept: application/json
+
+{
+    "nombre_equipo": "Equipo Alpha",
+    "Proyectos_id_proyecto": 1
+}
+
+###
+
+### 3. Obtener un equipo específico (cambia el 1 por un id_equipo que exista)
+GET http://localhost:8000/api/equipos/1
+Accept: application/json
+
+###
+
+### 4. Actualizar un equipo (cambia el 1 por un id_equipo que exista)
+PUT http://localhost:8000/api/equipos/1
+Content-Type: application/json
+Accept: application/json
+
+{
+    "nombre_equipo": "Equipo Beta",
+    "Proyectos_id_proyecto": 2
+}
+
+###
+
+### 5. Eliminar un equipo (cambia el 1 por un id_equipo que exista)
+DELETE http://localhost:8000/api/equipos/1
+Accept: application/json
+
+###
+
+### 6. Obtener todos los Sprints (con tareas y proyectos asociados)
+GET http://localhost:8000/api/sprints
+Accept: application/json
+
+###
+
+### 7. Obtener todos los Proyectos (con sprints asociados)
+GET http://localhost:8000/api/proyectos
+Accept: application/json
+
+###
+
+### 8. Obtener todas las Tareas
+GET http://localhost:8000/api/tareas_tickets
+Accept: application/json
+
+###
+
+### 9. Obtener todos los Usuarios
+GET http://localhost:8000/api/usuarios
+Accept: application/json
+
+###
+
+### =========================================
+### FASE 2: ASIGNACIONES (Tablas Pivote)
+### =========================================
+
+### 10. Asignar Sprint a Proyecto
+POST http://localhost:8000/api/asignar/sprint-proyecto
+Content-Type: application/json
+Accept: application/json
+
+{
+    "sprint_id": 1,
+    "proyecto_id": 1
+}
+
+###
+
+### 11. Asignar Usuario a Equipo
+POST http://localhost:8000/api/asignar/equipo-usuario
+Content-Type: application/json
+Accept: application/json
+
+{
+    "equipo_id": 1,
+    "usuario_id": 1004,
+    "rol_id": 1
+}
+
+###
+
+### 12. Asignar Tarea a Sprint
+POST http://localhost:8000/api/asignar/sprint-tarea
+Content-Type: application/json
+Accept: application/json
+
+{
+    "sprint_id": 1,
+    "tarea_id": 185
+}
+
+###
+
+### 13. Asignar Usuario a Tarea dentro de un Sprint
+POST http://localhost:8000/api/asignar/sprint-tarea-usuario
+Content-Type: application/json
+Accept: application/json
+
+{
+    "sprint_id": 1,
+    "tarea_id": 185,
+    "usuario_id": 1004,
+    "tipo_usuario": 1
+}
+
+###
+
